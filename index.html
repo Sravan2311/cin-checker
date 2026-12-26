@@ -5,60 +5,144 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CIN Checker — understand any Indian company number</title>
 <meta name="description" content="Paste a CIN or LLPIN and get a plain-English breakdown of every part, or exactly which part is wrong. Format check only — verify existence on mca.gov.in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b2a5b'/%3E%3Cpath d='M10 16.5l4 4L22 12' stroke='%2338d39f' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<main class="wrap">
-  <header>
-    <h1>CIN Checker</h1>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a class="brand" href="#" aria-label="CIN Checker home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22"><path d="M9 16.5l4.5 4.5L23 11.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-text">CIN&nbsp;Checker<small>Indian company numbers, explained</small></span>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="#checker">Check a number</a>
+      <a href="#how">How a CIN works</a>
+      <a href="#verify">Verify officially</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Free · Private · Runs in your browser</p>
+    <h1>Is that company number <span class="hero-accent">real-shaped?</span></h1>
     <p class="lede">Paste a company's <strong>CIN</strong> (Corporate Identity Number) or an <strong>LLPIN</strong>.
-    We will explain every part in plain English — or show you exactly which part is wrong.</p>
-  </header>
+    We will explain every part in plain English — or show you exactly which part is wrong, and what to do next.</p>
+    <ul class="hero-points">
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Part-by-part breakdown</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> Exact error pinpointing</li>
+      <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l3.5 3.5L16 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> No data leaves this page</li>
+    </ul>
+  </div>
+</section>
 
-  <form id="check-form" autocomplete="off">
-    <label for="cin-input">CIN or LLPIN</label>
-    <div class="row">
-      <input id="cin-input" name="cin" type="text" inputmode="text" spellcheck="false"
-             placeholder="e.g. U62013MH2023PTC411571 or AAB-1234" aria-describedby="hint">
-      <button type="submit">Check</button>
-    </div>
-    <p id="hint" class="hint">Lowercase, spaces and hyphens are fine — we clean them up for you.</p>
-  </form>
+<main class="container">
 
-  <section class="examples" aria-label="Try an example">
-    <h2>Try an example</h2>
-    <div class="chips">
-      <button type="button" data-example="U62013MH2023PTC411571">Valid CIN</button>
-      <button type="button" data-example="L17110MH1973PLC019786">Listed, 1973</button>
-      <button type="button" data-example="u62013 mh 2023 ptc 411571">Messy typing</button>
-      <button type="button" data-example="U62013MH2023PTC41157">Too short</button>
-      <button type="button" data-example="U62013XX2023PTC411571">Unknown state</button>
-      <button type="button" data-example="AAB-1234">LLPIN</button>
-      <button type="button" data-example="U62013MH2099PTC411571">Future year</button>
+  <section class="checker-card" id="checker" aria-label="CIN and LLPIN checker">
+    <form id="check-form" autocomplete="off">
+      <label for="cin-input">CIN or LLPIN</label>
+      <div class="row">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input id="cin-input" name="cin" type="text" inputmode="text" spellcheck="false"
+                 placeholder="e.g. U62013MH2023PTC411571 or AAB-1234" aria-describedby="hint">
+        </div>
+        <button type="submit">Check number
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <p id="hint" class="hint">Lowercase, spaces and hyphens are fine — we clean them up for you.</p>
+    </form>
+
+    <div class="examples" aria-label="Try an example">
+      <h2>Try an example</h2>
+      <div class="chips">
+        <button type="button" data-example="U62013MH2023PTC411571"><span class="chip-dot ok" aria-hidden="true"></span>Valid CIN</button>
+        <button type="button" data-example="L17110MH1973PLC019786"><span class="chip-dot ok" aria-hidden="true"></span>Listed, 1973</button>
+        <button type="button" data-example="u62013 mh 2023 ptc 411571"><span class="chip-dot ok" aria-hidden="true"></span>Messy typing</button>
+        <button type="button" data-example="U62013MH2023PTC41157"><span class="chip-dot bad" aria-hidden="true"></span>Too short</button>
+        <button type="button" data-example="U62013XX2023PTC411571"><span class="chip-dot bad" aria-hidden="true"></span>Unknown state</button>
+        <button type="button" data-example="AAB-1234"><span class="chip-dot info" aria-hidden="true"></span>LLPIN</button>
+        <button type="button" data-example="U62013MH2099PTC411571"><span class="chip-dot bad" aria-hidden="true"></span>Future year</button>
+      </div>
     </div>
+
+    <section id="result" hidden aria-live="polite"></section>
   </section>
 
-  <section id="result" hidden aria-live="polite"></section>
+  <section class="features" aria-label="What this checker does">
+    <article class="feature">
+      <span class="feature-icon blue" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></svg></span>
+      <h3>Every part, explained</h3>
+      <p>Listing status, industry, state, year, company type and registration number — in plain English, not jargon.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon amber" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+      <h3>Errors pinpointed</h3>
+      <p>Wrong length, unknown codes, future years, LLPINs — we name the exact part and tell you the next step.</p>
+    </article>
+    <article class="feature">
+      <span class="feature-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h3>Honest about limits</h3>
+      <p>A correct format is not proof a company exists. We say so clearly and point you to the official register.</p>
+    </article>
+  </section>
 
-  <section class="how">
+  <section class="how" id="how">
+    <p class="section-eyebrow">The anatomy</p>
     <h2>How a CIN is built</h2>
-    <p>A CIN is always <strong>21 characters</strong>:</p>
-    <ol>
-      <li><strong>1 letter</strong> — L = listed on a stock exchange, U = unlisted</li>
-      <li><strong>5 digits</strong> — industry (NIC) code of the main business</li>
-      <li><strong>2 letters</strong> — state where the registered office is</li>
-      <li><strong>4 digits</strong> — year the company was incorporated</li>
-      <li><strong>3 letters</strong> — company type (PTC = private limited, PLC = public limited…)</li>
-      <li><strong>6 digits</strong> — registration number</li>
+    <p class="section-lede">A CIN is always <strong>21 characters</strong>, in six blocks:</p>
+
+    <div class="anatomy" role="img" aria-label="CIN structure: 1 letter listing status, 5 digits industry code, 2 letters state, 4 digits year, 3 letters company type, 6 digits registration number. Example U 62013 MH 2023 PTC 411571.">
+      <div class="ana-block" style="--c:#7c3aed"><span class="ana-value">U</span><span class="ana-count">1 letter</span><span class="ana-label">Listing status</span></div>
+      <div class="ana-block" style="--c:#0369a1"><span class="ana-value">62013</span><span class="ana-count">5 digits</span><span class="ana-label">Industry (NIC)</span></div>
+      <div class="ana-block" style="--c:#047857"><span class="ana-value">MH</span><span class="ana-count">2 letters</span><span class="ana-label">State</span></div>
+      <div class="ana-block" style="--c:#b45309"><span class="ana-value">2023</span><span class="ana-count">4 digits</span><span class="ana-label">Year</span></div>
+      <div class="ana-block" style="--c:#be185d"><span class="ana-value">PTC</span><span class="ana-count">3 letters</span><span class="ana-label">Company type</span></div>
+      <div class="ana-block" style="--c:#334155"><span class="ana-value">411571</span><span class="ana-count">6 digits</span><span class="ana-label">Registration no.</span></div>
+    </div>
+    <p class="anatomy-formula" aria-hidden="true">1 + 5 + 2 + 4 + 3 + 6 = 21 characters</p>
+
+    <ol class="how-list">
+      <li><span class="how-dot" style="background:#7c3aed" aria-hidden="true"></span><div><strong>1 letter — listing status</strong><p>L = listed on a stock exchange, U = unlisted.</p></div></li>
+      <li><span class="how-dot" style="background:#0369a1" aria-hidden="true"></span><div><strong>5 digits — industry code</strong><p>The NIC code of the company's main business.</p></div></li>
+      <li><span class="how-dot" style="background:#047857" aria-hidden="true"></span><div><strong>2 letters — state</strong><p>Where the registered office is, e.g. MH = Maharashtra.</p></div></li>
+      <li><span class="how-dot" style="background:#b45309" aria-hidden="true"></span><div><strong>4 digits — year</strong><p>The year the company was incorporated.</p></div></li>
+      <li><span class="how-dot" style="background:#be185d" aria-hidden="true"></span><div><strong>3 letters — company type</strong><p>PTC = private limited, PLC = public limited, and more.</p></div></li>
+      <li><span class="how-dot" style="background:#334155" aria-hidden="true"></span><div><strong>6 digits — registration number</strong><p>The number allotted by the Registrar of Companies.</p></div></li>
     </ol>
-    <p>An <strong>LLPIN</strong> (for Limited Liability Partnerships) is shorter: <strong>3 letters + 4 digits</strong>, e.g. AAB-1234.</p>
-    <p class="honesty-inline"><strong>Honest limit:</strong> this page checks the <em>format</em> only. A well-shaped number can still belong to no company at all.
-    To confirm a company really exists, search it on the official MCA portal,
-    <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a> → “View Company / LLP Master Data”.</p>
+
+    <p class="llpin-note">An <strong>LLPIN</strong> (for Limited Liability Partnerships) is shorter: <strong>3 letters + 4 digits</strong>, e.g. <code>AAB-1234</code>. This checker recognises it and explains it as an LLPIN, not a failed CIN.</p>
   </section>
 
-  <footer><p>Built as a FileSure AI Builder internship project. No data leaves your browser — the check runs entirely on this page.</p></footer>
+  <section class="verify" id="verify">
+    <span class="verify-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <div>
+      <h2>Honest limit — and how to verify officially</h2>
+      <p>This page checks the <em>format</em> only. A well-shaped number can still belong to no company at all, and this page does not check the MCA register.</p>
+      <p>To confirm a company really exists, search it on the official MCA portal,
+      <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a> → “View Company / LLP Master Data”,
+      and check that the name, status and incorporation date match what you were told.</p>
+    </div>
+  </section>
+
 </main>
+
+<footer>
+  <div class="container footer-inner">
+    <p class="footer-brand"><span class="brand-mark small" aria-hidden="true"><svg viewBox="0 0 32 32" width="14" height="14"><path d="M9 16.5l4.5 4.5L23 11.5" stroke="currentColor" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span> CIN Checker</p>
+    <p>Built as a FileSure AI Builder internship project. No data leaves your browser — the check runs entirely on this page.</p>
+    <p>Official verification: <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a> → “View Company / LLP Master Data”.</p>
+  </div>
+</footer>
+
 <script src="app.js"></script>
 </body>
 </html>
