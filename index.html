@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIN Checker — understand any Indian company number</title>
+<meta name="description" content="Paste a CIN or LLPIN and get a plain-English breakdown of every part, or exactly which part is wrong. Format check only — verify existence on mca.gov.in.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>CIN Checker</h1>
+    <p class="lede">Paste a company's <strong>CIN</strong> (Corporate Identity Number) or an <strong>LLPIN</strong>.
+    We will explain every part in plain English — or show you exactly which part is wrong.</p>
+  </header>
+
+  <form id="check-form" autocomplete="off">
+    <label for="cin-input">CIN or LLPIN</label>
+    <div class="row">
+      <input id="cin-input" name="cin" type="text" inputmode="text" spellcheck="false"
+             placeholder="e.g. U62013MH2023PTC411571 or AAB-1234" aria-describedby="hint">
+      <button type="submit">Check</button>
+    </div>
+    <p id="hint" class="hint">Lowercase, spaces and hyphens are fine — we clean them up for you.</p>
+  </form>
+
+  <section class="examples" aria-label="Try an example">
+    <h2>Try an example</h2>
+    <div class="chips">
+      <button type="button" data-example="U62013MH2023PTC411571">Valid CIN</button>
+      <button type="button" data-example="L17110MH1973PLC019786">Listed, 1973</button>
+      <button type="button" data-example="u62013 mh 2023 ptc 411571">Messy typing</button>
+      <button type="button" data-example="U62013MH2023PTC41157">Too short</button>
+      <button type="button" data-example="U62013XX2023PTC411571">Unknown state</button>
+      <button type="button" data-example="AAB-1234">LLPIN</button>
+      <button type="button" data-example="U62013MH2099PTC411571">Future year</button>
+    </div>
+  </section>
+
+  <section id="result" hidden aria-live="polite"></section>
+
+  <section class="how">
+    <h2>How a CIN is built</h2>
+    <p>A CIN is always <strong>21 characters</strong>:</p>
+    <ol>
+      <li><strong>1 letter</strong> — L = listed on a stock exchange, U = unlisted</li>
+      <li><strong>5 digits</strong> — industry (NIC) code of the main business</li>
+      <li><strong>2 letters</strong> — state where the registered office is</li>
+      <li><strong>4 digits</strong> — year the company was incorporated</li>
+      <li><strong>3 letters</strong> — company type (PTC = private limited, PLC = public limited…)</li>
+      <li><strong>6 digits</strong> — registration number</li>
+    </ol>
+    <p>An <strong>LLPIN</strong> (for Limited Liability Partnerships) is shorter: <strong>3 letters + 4 digits</strong>, e.g. AAB-1234.</p>
+    <p class="honesty-inline"><strong>Honest limit:</strong> this page checks the <em>format</em> only. A well-shaped number can still belong to no company at all.
+    To confirm a company really exists, search it on the official MCA portal,
+    <a href="https://www.mca.gov.in" target="_blank" rel="noopener">mca.gov.in</a> → “View Company / LLP Master Data”.</p>
+  </section>
+
+  <footer><p>Built as a FileSure AI Builder internship project. No data leaves your browser — the check runs entirely on this page.</p></footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
